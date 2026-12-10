@@ -10,9 +10,9 @@ pipeline {
             steps {
                 script {
                     if (isUnix()) {
-                        sh 'mvn -B clean verify'
+                        sh 'mvn clean package'
                     } else {
-                        bat 'mvn -B clean verify'
+                        bat 'mvn clean package'
                     }
                 }
             }
@@ -22,9 +22,9 @@ pipeline {
             steps {
                 script {
                     if (isUnix()) {
-                        sh 'java -cp target/classes StudentManagement'
+                        sh 'java -cp target/student-management-1.0-SNAPSHOT.jar StudentManagement'
                     } else {
-                        bat 'java -cp target\\classes StudentManagement'
+                        bat 'java -cp target\\student-management-1.0-SNAPSHOT.jar StudentManagement'
                     }
                 }
             }
