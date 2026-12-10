@@ -15,4 +15,5 @@ mvn -B clean verify
 
 Create a Jenkins Pipeline job pointing at this repository and use the `main` branch.
 The `Jenkinsfile` builds and tests the Java demo, prints `Student Portal/index.html`
-in the build log, and archives the portal files as build artifacts.
+and the student record in the build log, and archives the portal files as build
+artifacts.

@@ -18,6 +18,18 @@ pipeline {
             }
         }
 
+        stage('Display student management record') {
+            steps {
+                script {
+                    if (isUnix()) {
+                        sh 'java -cp target/classes StudentManagement'
+                    } else {
+                        bat 'java -cp target\\classes StudentManagement'
+                    }
+                }
+            }
+        }
+
         stage('Display student portal') {
             steps {
                 script {
